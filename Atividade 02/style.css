@@ -1,12 +1,12 @@
 :root {
---green: #39e67b;
---green-dark: #13a954;
---dark: #07130d;
---dark-2: #0c1d14;
---card: #10261a;
+--green: #1a43ca;
+--green-dark: #353494;
+--dark: #080713;
+--dark-2: #221b49;
+--card: #2d0b49;
 --text: #f1fff5;
 --muted: #91a79a;
---border: rgba(120, 255, 165, 0.12);
+--border: rgba(33, 9, 61, 0.12);
 }
 
 * {
@@ -39,7 +39,7 @@ align-items: center;
 justify-content: space-between;
 padding: 0 7%;
 border-bottom: 1px solid var(--border);
-background: rgba(7, 19, 13, 0.85);
+background: rgba(29, 26, 77, 0.85);
 backdrop-filter: blur(15px);
 position: sticky;
 top: 0;
@@ -85,7 +85,7 @@ color: var(--green);
 }
 
 .header-button {
-border: 1px solid rgba(57, 230, 123, .4);
+border: 1px solid rgba(109, 57, 230, 0.4);
 padding: 11px 18px;
 border-radius: 9px;
 color: var(--green);
@@ -109,7 +109,7 @@ content: "";
 position: absolute;
 width: 500px;
 height: 500px;
-background: rgba(38, 220, 111, .08);
+background: rgba(38, 71, 220, 0.08);
 filter: blur(100px);
 border-radius: 50%;
 left: -200px;
@@ -126,7 +126,7 @@ display: inline-flex;
 align-items: center;
 gap: 9px;
 border: 1px solid var(--border);
-background: rgba(45, 130, 76, .08);
+background: rgba(45, 68, 130, 0.08);
 color: #a8cdb5;
 padding: 9px 14px;
 border-radius: 100px;
