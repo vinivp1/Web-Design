@@ -1,61 +1,83 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<!-- Estrutura Inicial: Define que este é um documento HTML5 -->
+<html lang="pt-BR">
 <head>
+    <!-- Define a codificação de caracteres para suportar acentuação pt-BR -->
     <meta charset="UTF-8">
+    <!-- Configuração para responsividade em dispositivos móveis -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Atividade 03</title>
+    <!-- Vincula o arquivo CSS externo ao documento HTML -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+    <!-- Cabeçalho e Títulos: Seção superior do site contendo a hierarquia de títulos -->
     <header>    
-        <h1 align="center">  Título principal (H1) - Centralizado </h1>
-        <h2 align="left">  Subítulo (H2) - Alinhado à esquerda  </h2>
-        <h3 align="right">  Seção (H3) - Alinhado à direita </h3>
-        <h4>  Subseção (H4)  </h4>
-        <h5>  Detalhe (H5)  </h5>
-        <h6>  Nota (H6)  </h6>
+        <h1 style="text-align: center;">Título principal (H1) - Centralizado</h1>
+        <h2 style="text-align: left;">Subtítulo (H2) - Alinhado à esquerda</h2>
+        <h3 style="text-align: right;">Seção (H3) - Alinhado à direita</h3>
+        <h4>Subseção (H4)</h4>
+        <h5>Detalhe (H5)</h5>
+        <h6>Nota (H6)</h6>
     </header>
+
+    <!-- Menu de Navegação: Contém os links internos de ancoragem -->
     <nav>   
         <p> 
-            <a href="#posts"> Posts </a> | <a href="#lateral"> Lateral </a> | <a href="#rodape"> Rodapé </a>
+            <a href="#posts">Posts</a> | 
+            <a href="#lateral">Lateral</a> | 
+            <a href="#rodape">Rodapé</a>
         </p>
     </nav>
-     <section id="posts">  
+
+    <!-- Seção de Posts: Ária principal contendo os artigos da página -->
+    <section id="posts">  
         <article class="post"> 
             <header>    
-                <h2>  Meu Blog – Primeiro Post  </h2>
+                <h2>Meu Blog – Primeiro Post</h2>
             </header>
+
+            <!-- Primeiro Parágrafo: Demonstração de formatações de texto básicas e CSS -->
             <p> 
                 Este é um parágrafo com <strong>negrito</strong>, <em>itálico</em>, 
                 <span style="text-decoration: underline;">sublinhado</span>, 
                 <span style="text-decoration: line-through;">riscado</span>, 
                 além de exemplos de <sub>subscrito</sub> e <sup>sobrescrito</sup>.
             </p>
+
+            <!-- Texto Estilizado: Exemplo de estilização inline (cor azul e tamanho da fonte) -->
             <p> 
                 Exemplo de
-                <span style="color: blue;font-size: 20px"> texto estilizado</span> 
-                (substituindo a tag <font> obsoleta).
+                <span style="color: blue; font-size: 20px;">texto estilizado</span> 
+                (substituindo a tag &lt;font&gt; obsoleta).
             </p>
+
+            <!-- Texto Centralizado: Bloco estilizado via classe CSS external (.center) -->
             <div class="center">
                 Este texto está centralizado.
             </div>
+
+            <!-- Parágrafo com Quebra de Linha: Texto com alinhamento justificado e tag de quebra <br> -->
             <p style="text-align: justify;">
-                Paragráfo justificado para demonstrar alinhamento.<br/>
+                Parágrafo justificado para demonstrar alinhamento.<br/>
                 Esta é a linha seguinte após a quebra de linha.
             </p>
-            <aside id="lateral">
-                <h3> Conteúdo Relacionado </h3>
-                <p> 
-                    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Omnis, eum nobis animi magni beatae iure facilis ex quae voluptates eveniet nihil similique laudantium, perspiciatis dolores sapiente corporis aperiam? Repellat, vitae!
-                </p>
-            </aside>
-            
         </article>
-     </section>
+    </section>
+
+    <!-- Barra Lateral (Aside): Conteúdo secundário/relacionado da página -->
+    <aside id="lateral">
+        <h3>Conteúdo Relacionado</h3>
+        <p> 
+            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Omnis, eum nobis animi magni beatae iure facilis ex quae voluptates eveniet nihil similique laudantium.
+        </p>
+    </aside>
+
+    <!-- Rodapé: Seção final contendo informações de direitos autorais -->
+    <footer id="rodape">
+        <p>© 2025 – Exemplo didático de HTML da Aula</p>
+    </footer>
+
 </body>
-<footer id="rodape">
-    <p>
-        © 2025 – Exemplo didático de HTML da Aula
-    </p>
-</footer>
 </html>

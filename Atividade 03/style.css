@@ -1,7 +1,9 @@
+/* Classe para centralizar blocos de texto */
 .center {
     text-align: center;
 }
 
+/* Estilização do elemento footer pelo seu ID */
 #rodape {
     text-align: center;
 }
