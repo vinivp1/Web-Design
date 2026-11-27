@@ -27,6 +27,7 @@ O objetivo é organizar esse conteúdo em um só lugar, para facilitar a consult
 | 💻 [Atividade 06](./Atividade%2006) | Arquivos da Atividade 06 |
 | 💻 [Atividade 07](./Atividade%2007) | Arquivos da Atividade 07 |
 | 💻 [Atividade 08](./Atividade%2008) | Arquivos da Atividade 08 |
+|📝 [AC2](./AC2) | Arquivos da AC2 |
 
 ## 🧭 Como navegar
 
