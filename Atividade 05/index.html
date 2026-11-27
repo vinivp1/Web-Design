@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<!-- SEO: o atributo lang="pt-BR" informa aos buscadores o idioma/região do
+     conteúdo, o que ajuda o Google a exibir a página para o público certo
+     e melhora a acessibilidade (leitores de tela pronunciam corretamente). -->
+
+<head>
+  <!-- SEO: charset UTF-8 evita problemas de acentuação, que podem quebrar
+       a indexação de palavras-chave em português. -->
+  <meta charset="UTF-8">
+
+  <!-- SEO/Mobile: viewport responsivo é fator de ranqueamento (mobile-first
+       indexing do Google). Sem essa linha, o Google penaliza a página em
+       buscas feitas a partir de celulares. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO: title com até ~60 caracteres, começando pela palavra-chave
+       principal ("cafeteria artesanal") + localização + marca. É o fator
+       on-page mais importante para ranqueamento e é o texto exibido como
+       link clicável nos resultados de busca. -->
+  <title>Cafeteria Raiz | Cafeteria Artesanal em Sorocaba (SP)</title>
+
+  <!-- SEO: meta description com 140-160 caracteres, escrita como um convite
+       (copy persuasivo) e contendo a palavra-chave principal. Não é fator
+       direto de ranqueamento, mas influencia a taxa de cliques (CTR). -->
+  <meta name="description" content="Cafeteria Raiz: torra artesanal, grãos de origem única e ambiente aconchegante em Sorocaba. Confira o cardápio, a galeria e venha tomar um café de verdade.">
+
+  <!-- SEO: meta keywords tem peso praticamente nulo hoje no Google, mas
+       ainda é lida por alguns buscadores/diretórios menores — mantida aqui
+       de forma enxuta, sem "keyword stuffing". -->
+  <meta name="keywords" content="cafeteria artesanal, café especial, torra artesanal, cafeteria Sorocaba">
+
+  <!-- SEO: informa explicitamente o autor/marca do conteúdo. -->
+  <meta name="author" content="Cafeteria Raiz">
+
+  <!-- SEO: robots=index,follow diz aos crawlers para indexar esta página
+       e seguir os links nela contidos, garantindo que ela entre no índice
+       de busca e distribua "link juice" para as páginas internas. -->
+  <meta name="robots" content="index, follow">
+
+  <!-- SEO: URL canônica evita conteúdo duplicado (ex.: versões com/sem
+       "www" ou com parâmetros de rastreamento) apontando qual é a URL
+       oficial que deve receber a autoridade de ranqueamento. -->
+  <link rel="canonical" href="https://www.cafeteriaraiz.com.br/">
+
+  <!-- SEO/Social: Open Graph controla como o link aparece ao ser
+       compartilhado no WhatsApp, Facebook e Instagram — aumenta CTR quando
+       o conteúdo é compartilhado, o que indiretamente ajuda o SEO. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cafeteria Raiz | Cafeteria Artesanal em Sorocaba">
+  <meta property="og:description" content="Torra artesanal, grãos de origem única e ambiente aconchegante em Sorocaba.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1200">
+  <meta property="og:locale" content="pt_BR">
+
+  <!-- SEO/Social: Twitter Card, mesmo propósito do Open Graph, para o X/Twitter. -->
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- SEO: favicon melhora a identidade visual na aba do navegador e nos
+       resultados de busca mobile (o Google exibe o favicon ao lado do
+       título nos resultados). -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☕</text></svg>">
+
+  <!-- SEO: pré-conexão com o host de fontes reduz o tempo de carregamento,
+       e velocidade de carregamento é fator direto de ranqueamento (Core
+       Web Vitals). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Arquivo de estilos separado (antes estava inline em <style>). -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- SEO: dados estruturados (Schema.org / JSON-LD) do tipo CafeOrCoffeeShop.
+       Isso permite que o Google exiba rich results: horário de
+       funcionamento, avaliação e endereço direto na busca/Maps, o que
+       aumenta muito a visibilidade em buscas locais ("SEO local"). -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CafeOrCoffeeShop",
+    "name": "Cafeteria Raiz",
+    "image": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085",
+    "servesCuisine": "Café especial",
+    "priceRange": "R$R$",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Rua das Palmeiras, 120",
+      "addressLocality": "Sorocaba",
+      "addressRegion": "SP",
+      "addressCountry": "BR"
+    },
+    "openingHours": "Mo-Sa 07:30-19:00"
+  }
+  </script>
+</head>
+
+<body>
+
+  <!-- SEO: <header> semântico do HTML5 (em vez de uma <div class="header">)
+       ajuda os buscadores a entender a estrutura da página. -->
+  <header class="site-header">
+    <div class="nav-row">
+      <a href="#topo" class="brand">Cafeteria Raiz</a>
+
+      <!-- SEO: menu de navegação com texto-âncora descritivo (não "clique
+         aqui"), o que ajuda o Google a entender o conteúdo de cada seção
+         e melhora a navegação interna do site. -->
+      <nav class="primary-nav" aria-label="Navegação principal">
+        <ul>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#cardapio">Cardápio</a></li>
+          <li><a href="#galeria">Galeria</a></li>
+          <li><a href="#depoimentos">Depoimentos</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileMenu">Menu</button>
+    </div>
+  </header>
+
+  <!-- <main> demarca o conteúdo principal e único da página, o que é um
+       ponto de referência importante para a estrutura semântica lida
+       pelos motores de busca e por leitores de tela. -->
+  <main id="topo">
+
+    <section class="hero">
+      <div class="hero-inner">
+        <h1>Café especial, torrado à mão, em Sorocaba</h1>
+        <p>Grãos de origem única, torra semanal em pequenos lotes e um espaço para desacelerar. Da xícara à conversa.</p>
+        <div class="hero-actions">
+          <a href="#cardapio" class="btn btn-solid">Ver cardápio</a>
+          <a href="#contato" class="btn btn-outline">Como chegar</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEO: cada seção usa a tag semântica <section> com um id próprio,
+         permitindo links internos âncora (#sobre, #cardapio...) que
+         melhoram a navegação e a distribuição de relevância interna. -->
+    <section id="sobre">
+      <div class="container about-grid">
+        <!-- SEO: atributo alt descritivo (não vazio, não genérico) —
+             ajuda a indexação em buscas de imagem e a acessibilidade. -->
+        <img src="/assets/images/cafeteria-raiz.png" alt="Barista preparando café coado artesanalmente no balcão da Cafeteria Raiz" loading="lazy" width="800" height="533">
+        <div>
+          <h2 class="section-heading">Nossa história</h2>
+          <p>A Raiz nasceu em 2021 de um torrador doméstico e da vontade de mostrar que café bom não precisa de pressa. Hoje compramos direto de pequenos produtores e torramos toda semana, em lotes pequenos, para servir o grão sempre fresco.</p>
+          <p>Cada xícara é preparada na hora, com métodos como V60, prensa francesa e espresso — sempre explicando a origem do grão para quem quiser saber mais.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="cardapio" class="menu-section">
+      <div class="container">
+        <h2 class="section-heading">Cardápio</h2>
+        <p class="section-lede">Uma seleção enxuta, trocada conforme a safra dos grãos disponíveis.</p>
+        <div class="menu-list">
+          <div class="menu-item">
+            <div>
+              <h3>Espresso duplo</h3>
+              <p>Blend da casa, notas de caramelo e castanha</p>
+            </div>
+            <span class="price">R$ 9</span>
+          </div>
+          <div class="menu-item">
+            <div>
+              <h3>V60 origem única</h3>
+              <p>Grão do mês, coado na hora</p>
+            </div>
+            <span class="price">R$ 16</span>
+          </div>
+          <div class="menu-item">
+            <div>
+              <h3>Cold brew</h3>
+              <p>Extração a frio por 16 horas</p>
+            </div>
+            <span class="price">R$ 14</span>
+          </div>
+          <div class="menu-item">
+            <div>
+              <h3>Cappuccino</h3>
+              <p>Espuma leve, canela opcional</p>
+            </div>
+            <span class="price">R$ 12</span>
+          </div>
+          <div class="menu-item">
+            <div>
+              <h3>Pão de fermentação natural</h3>
+              <p>Assado às 6h, servido morno</p>
+            </div>
+            <span class="price">R$ 11</span>
+          </div>
+          <div class="menu-item">
+            <div>
+              <h3>Bolo de fubá com erva-doce</h3>
+              <p>Receita da casa</p>
+            </div>
+            <span class="price">R$ 10</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeria">
+      <div class="container">
+        <h2 class="section-heading">Um pouco do espaço</h2>
+        <div class="gallery-grid">
+          <img src="/assets/images/Cafeteria-Rustica.png" alt="Xícara de café especial coada em V60 sobre mesa de madeira" loading="lazy">
+          <img src="/assets/images/cafeteria-raiz-2.png" alt="Grãos de café verde antes da torra" loading="lazy">
+          <img src="/assets/images/cafeteria-raiz-3.png" alt="Interior aconchegante da Cafeteria Raiz com luz natural" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section id="depoimentos" class="testimonial-section">
+      <div class="container">
+        <h2 class="section-heading">Quem já passou por aqui</h2>
+        <p class="section-lede">Depoimentos reais de clientes — a prova social também ajuda o engajamento e o tempo de permanência na página, sinais que o Google observa indiretamente.</p>
+        <div class="testimonial-grid">
+          <div class="testimonial-card">
+            <p>"O melhor V60 que já tomei em Sorocaba. Atendimento sem pressa, do jeito que café pede."</p>
+            <cite>Marina T.</cite>
+          </div>
+          <div class="testimonial-card">
+            <p>"Fui só experimentar e virou rotina de sábado. O bolo de fubá é imperdível."</p>
+            <cite>Rafael A.</cite>
+          </div>
+          <div class="testimonial-card">
+            <p>"Ambiente tranquilo pra trabalhar de manhã, com café de verdade e wifi estável."</p>
+            <cite>Bianca S.</cite>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="container contact-grid">
+        <div>
+          <h2 class="section-heading">Venha nos visitar</h2>
+          <!-- SEO local: a tag semântica <address> + o padrão consistente
+               de Nome/Endereço/Telefone (NAP) reforça citações locais e
+               casa com os mesmos dados do JSON-LD e do Google Business. -->
+          <address>
+            Cafeteria Raiz<br>
+            Rua das Palmeiras, 120 — Sorocaba, SP<br>
+            (15) 99999-0000<br>
+            contato@cafeteriaraiz.com.br<br><br>
+            Seg. a sáb., 7h30 às 19h
+          </address>
+        </div>
+        <iframe title="Mapa de localização da Cafeteria Raiz" src="https://www.google.com/maps?q=Sorocaba,SP&output=embed" loading="lazy"></iframe>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SEO: <footer> também é reconhecido semanticamente; repetir o nome
+       da marca e um link interno reforça a relevância temática da página
+       inteira sem repetir a palavra-chave de forma artificial. -->
+  <footer class="site-footer">
+    <div class="container">
+      <span>© 2026 Cafeteria Raiz — Sorocaba, SP</span>
+      <a href="#topo">Voltar ao topo</a>
+    </div>
+  </footer>
+
+  <!-- Arquivo de script separado (antes estava inline em <script>).
+       Colocado no fim do <body> para não bloquear a renderização da
+       página — outra boa prática de performance/SEO. -->
+  <script src="script.js"></script>
+
+</body>
+
+</html>

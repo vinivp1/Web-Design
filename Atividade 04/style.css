@@ -1,0 +1,25 @@
+table {
+  width: 80%;
+  border-collapse: collapse;
+  margin: 5px;
+  padding: 2px;
+}
+
+td,
+th {
+  border: 2px solid black;
+  padding: 5px;
+  vertical-align: top;
+}
+
+.destaque {
+  background-color: rgb(231, 231, 176);
+}
+
+.container {
+  border: 3px solid red;
+  background-color: aquamarine;
+  padding: 2px;
+  margin: 6px;
+  border-radius: 10px;
+}

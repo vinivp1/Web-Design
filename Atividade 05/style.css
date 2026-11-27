@@ -1,0 +1,329 @@
+:root {
+  --bg-dark: #7c444f;
+  --secondary: #9f5255;
+  --accent-deep: #e16a54;
+  --accent: #f39e60;
+  --bg-paper: #fdf3ee;
+  --ink: #3a1620;
+  --ink-soft: #8a5259;
+  --paper-line: #f0dcd2;
+  --on-dark: #f8eae4;
+  --on-dark-soft: #e3b6ac;
+  --radius: 3px;
+  --font-display: "Fraunces", serif;
+  --font-body: "Work Sans", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--bg-paper);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+/* Foco visível no teclado, para acessibilidade (também favorece SEO,
+   pois o Google avalia experiência de uso como sinal indireto). */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------------- Cabeçalho / navegação ---------------- */
+header.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(124, 68, 79, 0.94); /* var(--bg-dark) com transparência */
+  backdrop-filter: blur(6px);
+}
+
+.nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.4rem;
+  color: var(--on-dark);
+  text-decoration: none;
+  letter-spacing: 0.01em;
+}
+
+nav.primary-nav ul {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav.primary-nav a {
+  color: var(--on-dark-soft);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+nav.primary-nav a:hover {
+  color: var(--accent);
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--on-dark-soft);
+  color: var(--on-dark);
+  padding: 6px 10px;
+  border-radius: var(--radius);
+}
+
+/* ---------------- Hero ---------------- */
+.hero {
+  background:
+    linear-gradient(180deg, rgba(124, 68, 79, 0.55), rgba(58, 22, 32, 0.78)),
+    url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1600")
+      center/cover;
+  color: var(--on-dark);
+  padding: 110px 24px 90px;
+  text-align: left;
+}
+
+.hero-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+/* SEO: apenas um único <h1> por página — aqui, na hero — reunindo a
+   palavra-chave principal de forma natural, sem forçar repetição. */
+.hero h1 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  max-width: 14ch;
+  margin: 0 0 18px;
+  line-height: 1.08;
+}
+
+.hero p {
+  max-width: 46ch;
+  color: var(--on-dark-soft);
+  font-size: 1.05rem;
+}
+
+.hero-actions {
+  margin-top: 32px;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 26px;
+  border-radius: var(--radius);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+.btn-solid {
+  background: var(--accent);
+  color: var(--ink);
+}
+.btn-outline {
+  border: 1px solid var(--on-dark-soft);
+  color: var(--on-dark);
+}
+
+/* ---------------- Seções gerais ---------------- */
+section {
+  padding: 80px 0;
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 2rem;
+  max-width: 20ch;
+  margin: 0 0 12px;
+}
+
+.section-lede {
+  color: var(--ink-soft);
+  max-width: 56ch;
+  margin-bottom: 44px;
+}
+
+/* ---------------- Sobre ---------------- */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px;
+  align-items: center;
+}
+.about-grid img {
+  border-radius: var(--radius);
+}
+.about-grid p {
+  color: var(--ink-soft);
+}
+
+/* ---------------- Cardápio ---------------- */
+.menu-section {
+  background: #fff;
+}
+.menu-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 48px;
+}
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--paper-line);
+}
+.menu-item h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.05rem;
+}
+.menu-item p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+.menu-item .price {
+  color: var(--accent-deep);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------------- Galeria ---------------- */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.gallery-grid img {
+  border-radius: var(--radius);
+  aspect-ratio: 4/3;
+  object-fit: cover;
+}
+
+/* ---------------- Depoimentos ---------------- */
+.testimonial-section {
+  background: var(--bg-dark);
+  color: var(--on-dark);
+}
+.testimonial-section .section-heading,
+.testimonial-section .section-lede {
+  color: var(--bg-paper);
+}
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.testimonial-card {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+.testimonial-card p {
+  font-style: italic;
+  color: var(--on-dark-soft);
+}
+.testimonial-card cite {
+  display: block;
+  margin-top: 14px;
+  font-style: normal;
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+
+/* ---------------- Contato / localização ---------------- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+}
+.contact-grid address {
+  font-style: normal;
+  color: var(--ink-soft);
+  line-height: 1.9;
+}
+.contact-grid iframe {
+  width: 100%;
+  height: 260px;
+  border: 0;
+  border-radius: var(--radius);
+}
+
+/* ---------------- Rodapé ---------------- */
+footer.site-footer {
+  background: var(--bg-dark);
+  color: var(--on-dark-soft);
+  padding: 40px 24px;
+  font-size: 0.9rem;
+}
+footer.site-footer .container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+footer.site-footer a {
+  color: var(--on-dark);
+  text-decoration: none;
+}
+
+/* ---------------- Responsivo ---------------- */
+@media (max-width: 760px) {
+  nav.primary-nav {
+    display: none;
+  }
+  .nav-toggle {
+    display: inline-block;
+  }
+  .about-grid,
+  .contact-grid,
+  .menu-list {
+    grid-template-columns: 1fr;
+  }
+  .gallery-grid,
+  .testimonial-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,870 @@
+/* ===== Cores: variáveis do tema claro ===== */
+:root {
+  --fundo: #ffdddd;
+  --texto: #2b1b3d;
+  --card: #fff4de;
+  --rosa: #e11a45;
+  --limao: #edc92c;
+  --borda: #2b1b3d;
+  --sobre-rosa: #ffffff; /* texto sobre fundo rosa (contraste ok) */
+  --ok: #14703b;
+  --erro: #b4234f;
+}
+
+/* Tema escuro: o JS liga a classe "dark" no body */
+body.dark {
+  --fundo: #1f1430;
+  --texto: #f4ecff;
+  --card: #2d1f44;
+  --rosa: #ff7fa5;
+  --limao: #ffe66d;
+  --borda: #f4ecff;
+  --sobre-rosa: #2d1f44;
+  --ok: #6ee7a0;
+  --erro: #ff9db8;
+}
+
+/* Reset: largura inclui borda e padding */
+* {
+  box-sizing: border-box;
+}
+
+/* Base da página */
+body {
+  margin: 0;
+  font-family: "Trebuchet MS", system-ui, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  line-height: 1.55;
+}
+
+/* Links herdam a cor do texto */
+a {
+  color: inherit;
+}
+
+/* Cabeçalho fixo */
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.8rem 1.25rem;
+  background: var(--limao);
+  color: #2b1b3d;
+  border-bottom: 3px solid #2b1b3d;
+}
+/* Logo e menu do cabeçalho */
+.logo {
+  font-weight: 900;
+  font-size: 1.3rem;
+  text-decoration: none;
+}
+.topo nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Coluna central (a largura cresce nos breakpoints abaixo) */
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 1rem 3rem;
+}
+
+/* Hero: o título grande é o elemento de destaque da página */
+.hero {
+  padding: 3rem 0 2rem;
+  min-height: 18rem;
+}
+.hero h1 {
+  font-size: clamp(2.2rem, 8vw, 4.5rem);
+  line-height: 1.05;
+  margin: 0 0 1rem;
+  color: var(--rosa);
+}
+.hero p {
+  max-width: 36rem;
+  font-size: 1.1rem;
+}
+
+/* Títulos de seção */
+h2 {
+  font-size: 1.6rem;
+  margin: 2rem 0 1rem;
+}
+
+/* Botões de filtro */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.filtros button.ativo {
+  background: var(--rosa);
+  color: var(--sobre-rosa);
+}
+
+/* Grade responsiva de cartões */
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1rem;
+}
+/* Cartão de sabor do cardápio */
+.sabor {
+  background: var(--card);
+  border: 2px solid var(--borda);
+  border-radius: 14px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.sabor h3 {
+  margin: 0;
+}
+.sabor .preco {
+  font-weight: 700;
+}
+.sabor .acoes {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+/* Botões em geral */
+button {
+  font: inherit;
+  padding: 0.5rem 0.9rem;
+  border: 2px solid var(--borda);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--texto);
+  cursor: pointer;
+}
+button:hover {
+  background: var(--limao);
+  color: #2b1b3d;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--rosa);
+  outline-offset: 2px;
+}
+
+/* Pedido */
+.pedido {
+  background: var(--card);
+  border: 2px solid var(--borda);
+  border-radius: 14px;
+  padding: 1.25rem;
+  margin-top: 2.5rem;
+}
+#itens-pedido {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+#itens-pedido li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px dashed var(--borda);
+}
+/* Mensagem de lista vazia */
+.vazio {
+  opacity: 0.7;
+}
+.linha {
+  display: flex;
+  gap: 0.5rem;
+}
+/* Campos de texto */
+input {
+  flex: 1;
+  padding: 0.5rem 0.8rem;
+  border: 2px solid var(--borda);
+  border-radius: 999px;
+  background: var(--fundo);
+  color: var(--texto);
+  font: inherit;
+}
+label {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+.total {
+  font-size: 1.3rem;
+}
+/* Cores de feedback (variáveis ajustadas para cada tema) */
+.ok {
+  color: var(--ok);
+  font-weight: 700;
+}
+.erro {
+  color: var(--erro);
+  font-weight: 700;
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+.modal-caixa {
+  background: var(--card);
+  border: 2px solid var(--borda);
+  border-radius: 14px;
+  padding: 1.5rem;
+  width: min(380px, 90%);
+}
+
+/* Voltar ao topo */
+#topo-btn {
+  display: none;
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+}
+
+footer {
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 480px) {
+  .topo {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ============================================================
+   RESPONSIVIDADE (abordagem: base fluida + ajustes por faixa)
+   ============================================================ */
+
+/* ---------- Base fluida: vale para qualquer tela ---------- */
+html {
+  -webkit-text-size-adjust: 100%; /* impede o celular de aumentar o texto sozinho */
+  scroll-padding-top: 5rem; /* links âncora não ficam escondidos atrás do cabeçalho */
+}
+body {
+  overflow-x: hidden; /* nunca rola para os lados */
+  /* Tamanho do texto cresce suavemente com a largura da tela */
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.2rem);
+}
+img,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Margens laterais fluidas + respeito ao "notch" do celular */
+.topo {
+  padding-left: max(1.25rem, env(safe-area-inset-left));
+  padding-right: max(1.25rem, env(safe-area-inset-right));
+}
+main {
+  width: 100%;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+}
+footer {
+  padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+}
+#topo-btn {
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+/* minmax(min(100%, X)) evita estouro em telas menores que X */
+.grade {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+}
+
+/* Modal nunca passa da altura da tela; rola por dentro se precisar */
+.modal-caixa {
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* Títulos longos quebram em vez de estourar a tela */
+h1,
+h2,
+h3,
+.sabor,
+#itens-pedido li {
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Telas sensíveis ao toque: alvos de pelo menos 44 px ---------- */
+@media (pointer: coarse) {
+  button,
+  input {
+    min-height: 44px;
+  }
+  #topo-btn {
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+}
+
+/* ---------- Mouse: efeito de hover só onde existe hover ---------- */
+@media (hover: none) {
+  button:hover {
+    background: var(--card);
+    color: var(--texto);
+  }
+  .filtros button.ativo:hover {
+    background: var(--rosa);
+    color: var(--sobre-rosa);
+  }
+}
+
+/* ---------- Celulares pequenos (até 360 px) ---------- */
+@media (max-width: 360px) {
+  .topo {
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+  }
+  .logo {
+    font-size: 1.1rem;
+  }
+  .topo nav {
+    gap: 0.5rem;
+    font-size: 0.9rem;
+  }
+  .hero {
+    padding: 1.5rem 0 1rem;
+    min-height: 14rem;
+  }
+  h2 {
+    font-size: 1.35rem;
+  }
+  .pedido {
+    padding: 0.9rem;
+  }
+}
+
+/* ---------- Celulares (até 480 px) ---------- */
+@media (max-width: 480px) {
+  .topo {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .topo nav {
+    justify-content: space-between;
+  }
+  .grade {
+    grid-template-columns: 1fr;
+  } /* uma coluna */
+  .sabor .acoes button {
+    flex: 1;
+  } /* botões ocupam a largura */
+  .linha {
+    flex-direction: column;
+  } /* cupom: campo e botão empilhados */
+  #itens-pedido li {
+    flex-wrap: wrap;
+  }
+  #finalizar {
+    width: 100%;
+  }
+}
+
+/* ---------- Celulares grandes e tablets pequenos (481 a 767 px) ---------- */
+@media (min-width: 481px) and (max-width: 767px) {
+  .grade {
+    grid-template-columns: repeat(2, 1fr);
+  } /* duas colunas */
+}
+
+/* ---------- Tablets (768 a 1023 px) ---------- */
+@media (min-width: 768px) {
+  .hero {
+    min-height: 20rem;
+    padding-top: 4rem;
+  }
+  .grade {
+    gap: 1.25rem;
+  }
+  .pedido {
+    padding: 1.75rem;
+  }
+}
+
+/* ---------- Notebooks (1024 px ou mais) ---------- */
+@media (min-width: 1024px) {
+  main {
+    max-width: 1100px;
+  }
+  .grade {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  }
+  .hero p {
+    font-size: 1.25rem;
+  }
+}
+
+/* ---------- Desktops grandes e telas full HD (1440 px ou mais) ---------- */
+@media (min-width: 1440px) {
+  main {
+    max-width: 1280px;
+  }
+  .grade {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .sabor {
+    padding: 1.25rem;
+  }
+}
+
+/* ---------- Ultrawide / 4K (1920 px ou mais) ---------- */
+@media (min-width: 1920px) {
+  html {
+    font-size: 112.5%;
+  } /* escala tudo que usa rem */
+  main {
+    max-width: 1500px;
+  }
+}
+
+/* ---------- Celular deitado (pouca altura) ---------- */
+@media (max-height: 500px) and (orientation: landscape) {
+  .topo {
+    position: static;
+  } /* cabeçalho não come a tela */
+  .hero {
+    min-height: auto;
+    padding: 1.5rem 0;
+  }
+  .modal-caixa {
+    max-height: 85vh;
+  }
+}
+
+/* ---------- Quem prefere menos movimento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------- Impressão: só o conteúdo, sem botões nem menu ---------- */
+@media print {
+  .topo,
+  #topo-btn,
+  .modal,
+  .filtros,
+  .acoes,
+  #finalizar {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
+}
+
+/* Componentes editoriais: usam exclusivamente a paleta existente. */
+[hidden] {
+  display: none !important;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  overflow-x: visible;
+}
+main > section {
+  padding-block: clamp(1.5rem, 4vw, 3rem);
+  scroll-margin-top: 8rem;
+}
+.topo nav {
+  flex-wrap: wrap;
+}
+.topo nav a {
+  padding-block: 0.4rem;
+}
+.topo button {
+  --borda: #2b1b3d;
+}
+/* Link de acessibilidade: só aparece ao receber foco */
+.pular-conteudo {
+  position: fixed;
+  top: -10rem;
+  left: 1rem;
+  z-index: 30;
+  background: var(--card);
+  padding: 1rem;
+}
+.pular-conteudo:focus {
+  top: 1rem;
+}
+/* Grupos de botões e lista de diferenciais */
+.hero-acoes,
+.contato-acoes,
+.hero-diferenciais {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+.hero-diferenciais {
+  padding: 0;
+  list-style: none;
+}
+/* Botão em forma de link (.botao) e sua versão secundária */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.65rem 1.1rem;
+  border: 2px solid var(--borda);
+  border-radius: 999px;
+  background: var(--rosa);
+  color: var(--sobre-rosa);
+  text-decoration: none;
+  font-weight: 700;
+}
+.botao-secundario {
+  background: var(--card);
+  color: var(--texto);
+}
+/* Cartões reutilizados em várias seções */
+.painel,
+.destaque,
+.info-card,
+.depoimento {
+  margin: 0;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 2px solid var(--borda);
+  border-radius: 14px;
+  background: var(--card);
+  min-width: 0;
+}
+.painel h3,
+.destaque h3 {
+  margin-block: 0.5rem;
+}
+/* Ícone redondo e etiquetas */
+.icone {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: var(--limao);
+  color: #2b1b3d;
+  border: 2px solid var(--borda);
+  border-radius: 50%;
+  font-weight: 900;
+}
+.nota {
+  font-size: 0.9rem;
+  border-top: 1px dashed var(--borda);
+  padding-top: 0.75rem;
+}
+.tag {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  background: var(--limao);
+  color: #2b1b3d;
+}
+/* Números da seção Sobre */
+.sobre-numeros {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.sobre-numeros > div {
+  background: var(--card);
+  border: 2px solid var(--borda);
+  padding: 1rem;
+  border-radius: 14px;
+}
+.sobre-numeros strong,
+.sobre-numeros span {
+  display: block;
+}
+.sobre-numeros strong {
+  color: var(--rosa);
+  font-size: 2rem;
+}
+/* Busca e ordenação do cardápio */
+.ferramentas-cardapio {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 1rem;
+  margin-block: 1.5rem;
+}
+.campo {
+  min-width: 0;
+}
+.campo input,
+.campo textarea,
+.campo select {
+  width: 100%;
+}
+/* Caixa de seleção "Somente favoritos" */
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.checkbox input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  min-height: 0;
+  accent-color: var(--rosa);
+}
+input,
+/* Selects e áreas de texto */
+select,
+textarea {
+  min-width: 0;
+  max-width: 100%;
+  font: inherit;
+}
+select,
+textarea {
+  padding: 0.7rem;
+  border: 2px solid var(--borda);
+  border-radius: 12px;
+  background: var(--fundo);
+  color: var(--texto);
+}
+textarea {
+  resize: vertical;
+  min-height: 7rem;
+}
+button,
+select,
+input:not([type="checkbox"]) {
+  min-height: 44px;
+}
+a:focus-visible,
+summary:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--rosa);
+  outline-offset: 3px;
+}
+/* Ações do cartão: favorito e botões */
+.sabor .acoes {
+  flex-wrap: wrap;
+}
+.sabor .favorito {
+  align-self: flex-start;
+}
+.sabor .favorito[aria-pressed="true"] {
+  background: var(--rosa);
+  color: var(--sobre-rosa);
+}
+#itens-pedido li {
+  flex-wrap: wrap;
+}
+/* Controles + e − do pedido */
+.quantidade {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+/* Grupo "Como deseja receber?" */
+fieldset {
+  min-width: 0;
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+}
+/* Linhas do resumo de valores */
+.resumo-valores > div {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-block: 0.3rem;
+}
+.resumo-valores dd {
+  margin: 0;
+}
+/* Perguntas frequentes */
+.faq details {
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+  background: var(--card);
+  border: 2px solid var(--borda);
+  border-radius: 12px;
+}
+.faq summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+/* Ajustes do modal (dvh evita erro com a barra do navegador móvel) */
+.modal {
+  padding: 1rem;
+}
+.modal-caixa {
+  width: min(40rem, 100%);
+  max-height: 85dvh;
+  overscroll-behavior: contain;
+}
+#modal-texto {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+body.modal-aberto {
+  overflow: hidden;
+}
+/* Aviso flutuante */
+.notificacao {
+  position: fixed;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(36rem, calc(100% - 6rem));
+  padding: 0.8rem 1.2rem;
+  border: 2px solid var(--borda);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--texto);
+  z-index: 20;
+  pointer-events: none;
+}
+.notificacao:empty {
+  display: none;
+}
+/* Botões desativados */
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+/* Celulares e tablets pequenos: menu recolhível */
+@media (max-width: 767px) {
+  .topo {
+    align-items: stretch;
+  }
+  .topo nav {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.3rem;
+  }
+  .topo nav a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  #menu-toggle {
+    margin-left: auto;
+  }
+  .ferramentas-cardapio {
+    grid-template-columns: 1fr;
+  }
+  main > section {
+    scroll-margin-top: 7rem;
+  }
+}
+@media (max-width: 480px) {
+  .sobre-numeros {
+    grid-template-columns: 1fr;
+  }
+  .hero-acoes > a,
+  .contato-acoes > a {
+    width: 100%;
+  }
+  .pedido > button {
+    width: 100%;
+    margin-top: 0.6rem;
+  }
+  .topo {
+    flex-direction: row;
+    align-items: center;
+  }
+  main {
+    padding-inline: max(0.75rem, env(safe-area-inset-left));
+  }
+}
+/* Telas muito estreitas */
+@media (max-width: 320px) {
+  .logo {
+    font-size: 1rem;
+  }
+  .sabor .acoes {
+    flex-direction: column;
+  }
+  .notificacao {
+    max-width: calc(100% - 2rem);
+    bottom: 5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* Impressão: esconde controles interativos */
+@media print {
+  .aviso-demo,
+  .contato-acoes,
+  .ferramentas-cardapio,
+  .notificacao,
+  button {
+    display: none !important;
+  }
+  .grade {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  article {
+    break-inside: avoid;
+  }
+}
+
+a {
+  text-decoration: none;
+}
+
+/* O <footer> dentro de um depoimento é só a assinatura, não o rodapé da página */
+.depoimento footer {
+  padding: 0;
+  text-align: left;
+  font-size: 0.9rem;
+}
+.depoimento p {
+  margin-top: 0;
+}
+
+/* Foco programático no título do pedido sem contorno extra */
+h2[tabindex="-1"]:focus {
+  outline: none;
+}
